@@ -1,0 +1,30 @@
+name: votex
+
+services:
+  database:
+    image: postgres:15-alpine
+    container_name: votex-database
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: votexpwd
+      POSTGRES_DB: VOTEX
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web-app:
+    build: .
+    container_name: votex-web-app
+    restart: always
+    depends_on:
+      - database
+    environment:
+      DATABASE_URL: postgresql://postgres:votexpwd@database:5432/VOTEX
+      SECRET_KEY: votex_secure_admin_v0.1
+    ports:
+      - "5000:5000"
+
+volumes:
+  postgres_data:

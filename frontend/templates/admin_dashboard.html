@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – VOTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Inter', sans-serif; }
+        .navbar-admin { background: #0d2040; color: white; padding: 1rem 2rem; }
+        .dashboard-card { border-radius: 12px; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease; }
+        .dashboard-card:hover { transform: translateY(-5px); }
+        .stat-card { border-top: 4px solid #d4af37; }
+        .text-accent { color: #d4af37 !important; }
+        .winner-card { background: linear-gradient(135deg, #0d2040 0%, #1a3a63 100%); color: white; border: 2px solid #d4af37; }
+        .leader-badge { background: #d4af37; color: #0d2040; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .logout-btn { color: white; border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 5px 20px; transition: all 0.3s; }
+        .logout-btn:hover { background: rgba(255,255,255,0.1); color: #ff4d4d; border-color: #ff4d4d; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar-admin d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check fs-3 text-warning"></i>
+            <span class="fw-bold fs-4">VOTEX <span class="text-white-50 small">Admin Portal</span></span>
+        </div>
+        <a href="#" id="logoutBtn" class="logout-btn text-decoration-none small">
+            <i class="bi bi-box-arrow-left me-2"></i> Logout
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid px-4 px-md-5">
+        <header class="mb-5">
+            <h2 class="fw-bold text-dark">Election Overview</h2>
+            <p class="text-muted mb-0">Real-time monitoring of voter participation and standings.</p>
+        </header>
+
+        <!-- Stats Row -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card stat-card dashboard-card p-4 text-center h-100">
+                    <p class="text-muted small fw-bold text-uppercase mb-1">Total Registered Voters</p>
+                    <h1 class="fw-bold mb-0" id="totalUsersCount">0</h1>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card dashboard-card p-4 text-center h-100">
+                    <p class="text-muted small fw-bold text-uppercase mb-1">Total Votes Cast</p>
+                    <h1 class="fw-bold mb-0 text-success" id="totalVotesCount">0</h1>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card stat-card dashboard-card p-4 text-center h-100">
+                    <p class="text-muted small fw-bold text-uppercase mb-1">Voter Turnout</p>
+                    <h1 class="fw-bold mb-0 text-accent" id="turnoutPercent">0%</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Results Table -->
+            <div class="col-lg-8">
+                <div class="card dashboard-card p-4">
+                    <h5 class="fw-bold mb-4 border-bottom pb-2"><i class="bi bi-list-task me-2 text-primary-custom"></i> Live Standings</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="bg-light">
+                                <tr class="small text-muted text-uppercase">
+                                    <th>Candidate / Party</th>
+                                    <th class="text-center">Total Votes</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody">
+                                <tr><td colspan="3" class="text-center py-4">Loading stats...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Winner Section -->
+            <div class="col-lg-4">
+                <div id="winnerContainer">
+                    <div class="card dashboard-card winner-card p-4 text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-trophy-fill fs-1 text-warning"></i>
+                        </div>
+                        <span class="badge leader-badge mb-3 px-3 py-2">Current Leader</span>
+                        <h3 class="fw-bold mb-1" id="winnerName">Wait...</h3>
+                        <p class="text-white-50 small mb-4" id="winnerParty">Election in progress</p>
+                        <div class="display-5 fw-bold text-warning" id="winnerVotes">0</div>
+                        <p class="small text-white-50 mt-1">Confirmed Votes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const token = localStorage.getItem('adminToken');
+        if (!token) window.location.href = 'admin_login.html';
+
+        async function loadDashboard() {
+            try {
+                // 1. Total Users
+                const userRes = await fetch('/api/admin/users', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const users = await userRes.json();
+                const totalUsers = users.length;
+                document.getElementById('totalUsersCount').textContent = totalUsers;
+
+                // 2. Results & Winner
+                const resRes = await fetch('/api/admin/results', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const results = await resRes.json();
+                
+                let totalVotes = 0;
+                results.forEach(r => totalVotes += parseInt(r.votes));
+                document.getElementById('totalVotesCount').textContent = totalVotes;
+                
+                // Turnout
+                const turnout = totalUsers > 0 ? ((totalVotes / totalUsers) * 100).toFixed(1) : 0;
+                document.getElementById('turnoutPercent').textContent = turnout + '%';
+
+                // Table & Winner Logic
+                const tableBody = document.getElementById('resultsTableBody');
+                tableBody.innerHTML = '';
+                
+                if (results.length > 0) {
+                    const winner = results[0];
+                    if (parseInt(winner.votes) > 0) {
+                        document.getElementById('winnerName').textContent = winner.candidate;
+                        document.getElementById('winnerParty').textContent = winner.party;
+                        document.getElementById('winnerVotes').textContent = winner.votes;
+                    } else {
+                        document.getElementById('winnerName').textContent = "No Votes Yet";
+                        document.getElementById('winnerParty').textContent = "Waiting for first ballot";
+                        document.getElementById('winnerVotes').textContent = "0";
+                    }
+
+                    results.forEach(r => {
+                        const percent = totalVotes > 0 ? (r.votes / totalVotes * 100).toFixed(1) : 0;
+                        tableBody.innerHTML += `
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">${r.candidate}</div>
+                                    <div class="small text-muted">${r.party}</div>
+                                </td>
+                                <td class="text-center fw-bold fs-5">${r.votes}</td>
+                                <td>
+                                    <div class="small mb-1">${percent}%</div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-primary-custom" style="width: ${percent}%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+
+            } catch (err) {
+                console.error(err);
+                if (err.status === 401) window.location.href = 'admin_login.html';
+            }
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('adminToken');
+            window.location.href = 'admin_login.html';
+        });
+
+        setInterval(loadDashboard, 3000);
+        loadDashboard();
+    </script>
+</body>
+</html>

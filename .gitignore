@@ -1,0 +1,19 @@
+# 1. Ignore virtual environments (Crucial! These are too big)
+votex_env/
+venv/
+env/
+
+# 2. Ignore Python cache files (Automated files you don't need)
+__pycache__/
+*.pyc
+
+# 3. Ignore sensitive data/secrets
+.env
+
+# 4. Ignore database files (Keep your local data private)
+*.db
+*.sqlite3
+
+# 5. Ignore IDE settings
+.vscode/
+.idea/

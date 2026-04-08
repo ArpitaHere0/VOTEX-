@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOTEX – Secure Face Recognition Voting System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-shield-check fs-3 text-warning"></i>
+                VOTEX - The Future of Secure Elections
+            </a>
+            <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2 text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">Register Voter</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="auth_face.html">Start Voting</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-outline-light btn-sm px-4 py-2 rounded-pill" href="admin_login.html"><i
+                                class="bi bi-person-badge"></i> Admin Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section text-center">
+            <div class="container position-relative z-1 fade-in-up">
+                <h1 class="hero-title">VOTEX</h1>
+                <p class="hero-subtitle mb-5">One Person, One Vote</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="register.html" class="btn btn-accent btn-large px-5 rounded-pill shadow"><i
+                            class="bi bi-person-plus-fill me-2"></i> Register Now</a>
+                    <a href="auth_face.html" class="btn btn-light text-dark btn-large px-5 rounded-pill shadow-sm"><i
+                            class="bi bi-camera-video-fill me-2"></i> Start Voting</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-5 my-4">
+            <div class="container">
+                <div class="row g-4 justify-content-center">
+                    <!-- Feature 1 -->
+                    <div class="col-md-6 col-lg-3 fade-in-up delay-1">
+                        <div class="card feature-card">
+                            <i class="bi bi-person-bounding-box feature-icon"></i>
+                            <h4 class="mb-3 fw-bold">Face Recognition</h4>
+                            <p class="text-muted small">Advanced AI-powered biometric authentication to ensure voter
+                                identity is verified accurately before ballot access.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="col-md-6 col-lg-3 fade-in-up delay-2">
+                        <div class="card feature-card">
+                            <i class="bi bi-shield-lock-fill feature-icon"></i>
+                            <h4 class="mb-3 fw-bold">Secure Voting</h4>
+                            <p class="text-muted small">End-to-end encrypted ballot casting protecting voter privacy and
+                                ensuring election integrity at every step.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="col-md-6 col-lg-3 fade-in-up delay-3">
+                        <div class="card feature-card">
+                            <i class="bi bi-dash-circle feature-icon text-danger"></i>
+                            <h4 class="mb-3 fw-bold">One Person, One Vote</h4>
+                            <p class="text-muted small">Real-time database validation completely prevents double-voting
+                                and eliminates electoral fraud possibilities.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="col-md-6 col-lg-3 fade-in-up delay-4">
+                        <div class="card feature-card">
+                            <i class="bi bi-universal-access-circle feature-icon text-info"></i>
+                            <h4 class="mb-3 fw-bold">Accessible UI</h4>
+                            <p class="text-muted small">Designed with high contrast, large targets, and screen reader
+                                support to ensure voting is accessible to everyone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <div class="mb-3">
+                <i class="bi bi-shield-check fs-2 text-warning"></i>
+            </div>
+            <h5 class="fw-bold mb-3">VOTEX </h5>
+            <p class="footer-text mb-0">Developed for secure, transparent, and modernized democratic elections.</p>
+            <p class="footer-text small mt-2">&copy; 2026 VOTEX Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../static/js/script.js"></script>
+</body>
+
+</html>

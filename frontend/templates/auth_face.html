@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication – Step 1: Face Scan – VOTEX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-shield-check fs-3 text-warning"></i>
+                VOTEX - The Future of Secure Elections
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Register Voter</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="auth_face.html">Start Voting</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container fade-in-up">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    
+                    <!-- Verification Status Badge -->
+                    <div class="d-flex justify-content-center mb-4">
+                        <div class="badge rounded-pill bg-warning text-dark px-4 py-2 shadow-sm d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-lock-fill"></i>
+                            <span class="text-uppercase fw-bold small letter-spacing-1">Secure Identity Verification</span>
+                        </div>
+                    </div>
+
+                    <div class="card text-center">
+                        <div class="card-header-custom mb-4">
+                            <h2><i class="bi bi-person-bounding-box me-2"></i> Voter Identity Verification</h2>
+                            <p class="mb-0 text-white-50">Look into the camera to find your voter profile</p>
+                        </div>
+
+                        <div class="card-body px-4 px-md-5">
+                            <div class="webcam-container shadow-sm mx-auto mb-4" id="webcamContainer">
+                                <video id="webcam-feed" class="webcam-feed" autoplay playsinline muted></video>
+                                <div class="webcam-overlay"></div>
+                                <div class="webcam-grid"></div>
+                                <div class="scanner-line"></div>
+                            </div>
+
+                            <div id="authStatusBox" class="face-status status-neutral mb-4">
+                                <i class="bi bi-info-circle"></i> Position your face within the frame.
+                            </div>
+
+                            <button type="button" class="btn btn-primary-custom btn-large w-100 shadow rounded-pill fw-bold" id="scanFaceBtn">
+                                <i class="bi bi-upc-scan me-2"></i> Scan Face
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center pb-4 mt-auto">
+        <div class="container border-top pt-4 border-light border-opacity-25">
+            <p class="footer-text small mb-0">&copy; 2026 VOTEX Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/js/script.js"></script>
+    <script>
+        // Use the existing scanFace() from script.js which I will update to redirect
+        document.getElementById('scanFaceBtn').addEventListener('click', scanFace);
+    </script>
+</body>
+</html>
