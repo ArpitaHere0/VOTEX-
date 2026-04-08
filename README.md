@@ -1,6 +1,6 @@
-# VoTEX Biometric E-Voting System
+# VOTEX Biometric E-Voting System
 
-VoTEX is a secure, decentralized e-voting platform that implements a robust **Face Recognition** biometric verification process to ensure "one person, one vote" and prevent electoral fraud. The system is designed to be lightweight, secure, and **Docker-ready** for easy deployment.
+VOTEX is a secure, decentralized e-voting platform that implements a robust **Face Recognition** biometric verification process to ensure "one person, one vote" and prevent electoral fraud. The system is designed to be lightweight, secure, and **Docker-ready** for easy deployment.
 
 ## 📁 Project Structure
 
